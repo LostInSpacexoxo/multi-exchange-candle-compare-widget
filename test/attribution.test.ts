@@ -91,6 +91,7 @@ test("SDK signed requests retain default partner attribution on loopback", async
     }),
   );
   assert(htx.query.has("Signature"));
+  assert.equal(htx.body.channel_code, "AA8568bd0c");
   assert.match(String(htx.body["client-order-id"]), /^AA8568bd0c/);
   const bin = await capture(
     new Binance({

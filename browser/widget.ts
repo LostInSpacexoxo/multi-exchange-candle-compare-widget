@@ -58,6 +58,9 @@ function analyze(raw: Snapshot) {
   const { symbol, interval, limit, venues, asOf } = raw;
   if (
     typeof asOf !== "string" ||
+    typeof symbol !== "string" ||
+    typeof interval !== "string" ||
+    !Number.isInteger(limit) ||
     !Number.isFinite(Date.parse(asOf)) ||
     !Array.isArray(venues) ||
     venues.length > 10

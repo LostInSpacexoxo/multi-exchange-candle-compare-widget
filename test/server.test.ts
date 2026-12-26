@@ -1,3 +1,4 @@
+import { checkFrame } from "./render.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { once } from "node:events";
@@ -86,6 +87,7 @@ test("routes serve packaged files and only validated snapshot queries", async (t
   const response = await get(url + "?exchanges=gateio&limit=2&interval=1m");
   assert.equal(response.headers.get("access-control-allow-origin"), "*");
   assert.deepEqual(await response.json(), data);
+  await checkFrame("http://127.0.0.1:" + a.port, data);
   assert.equal((await get(url + "?symbol=eth/usdt")).status, 502);
   assert.equal((await get(url + "?symbol=sol/usdt")).status, 500);
   assert.equal(calls, 3);

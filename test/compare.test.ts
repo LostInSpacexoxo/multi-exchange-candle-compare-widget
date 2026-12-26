@@ -91,3 +91,41 @@ test("only accepts bounded public options", () => {
     assert.throws(() => options(bad as Parameters<typeof options>[0]));
   }
 });
+test("range uses intrabar extremes and leadership excludes late starts and ties", () => {
+  const full = [
+    { ...bar(0, 100), high: 120, low: 80 },
+    bar(1, 105),
+    bar(2, 90),
+  ];
+  const s = compare(
+    { ...query, exchanges: "gateio,kraken,binance" },
+    {
+      gateio: full,
+      kraken: [bar(1, 50), bar(2, 200)],
+      binance: [bar(0, 100), bar(2, 90)],
+    },
+    180000,
+  );
+  assert.equal(s.leader, null);
+  assert.equal(s.laggard, null);
+  assert.equal(s.venues[0]!.rangePct, 50);
+  assert.deepEqual(s.venues[0]!.returnPct, [0, 5, -10]);
+  assert.deepEqual(s.venues[1]!.normalized, [null, 100, 400]);
+  assert.equal(s.pairs.length, 3);
+});
+test("rejects off-grid, negative volume and inconsistent bars", () => {
+  const s = compare(
+    query,
+    {
+      gateio: [
+        bar(0.5, 9),
+        { ...bar(1, 10), volume: -1 },
+        { ...bar(2, 4), low: 5 },
+      ],
+    },
+    180000,
+  );
+  assert.equal(s.venues[0]!.missing, 3);
+  assert.equal(s.venues[0]!.rangePct, null);
+  assert.equal(s.venues[0]!.coveragePct, 0);
+});

@@ -1,3 +1,4 @@
+import { checkFrame } from "./render.js";
 import { once } from "node:events";
 import { execFileSync } from "node:child_process";
 import assert from "node:assert/strict";
@@ -41,6 +42,7 @@ try {
   assert.equal(passed, 10);
   assert(response.ok && Number.isFinite(data.maxSpreadBps));
   assert.equal(data.pairs.length, 45);
+  await checkFrame(origin, data);
   assert(
     data.pairs.every(
       (p) => Number.isFinite(p.meanAbsoluteBasisBps) && p.overlap >= 2,

@@ -119,3 +119,20 @@ test("example is explicitly synthetic, bundle has no Node dependencies or tradin
   assert.match(root.textContent!, /Synthetic example · 2026-01-15/);
   window.close();
 });
+test("a single closed candle has a centered marker and an inspectable value", async () => {
+  const last = fixture.venues[0].candles.at(-1);
+  const { root, window } = await mount("snapshot-url=/single.json", {
+    ...fixture,
+    limit: 1,
+    venues: [{ exchange: "binance", candles: [last] }],
+  });
+  const point = root.querySelector("circle")!;
+  const path = root.querySelector("path")!;
+  assert.equal(
+    Number(point.getAttribute("cx")),
+    Number(path.getAttribute("d")!.split(" ")[0]!.slice(1)),
+  );
+  root.querySelector("svg")!.focus();
+  assert.match(root.querySelector("aside")!.textContent!, /100.00/);
+  window.close();
+});

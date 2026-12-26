@@ -7,7 +7,6 @@ export const modes = {
   price: "Raw Close",
 };
 export type Mode = keyof typeof modes;
-export type Venue = Snapshot["venues"][number];
 export const dot = (index: number) =>
   `<i style="--ink:var(--line${index})"></i>`;
 
@@ -86,7 +85,7 @@ export function plot(
       )
       .join(" ");
     const last = values.at(-1);
-    return `<g style="color:var(--line${index})"><path data-series="${id}" d="${d}" stroke="currentColor" stroke-width="2.35" fill="none" stroke-linecap="round" stroke-linejoin="round"/>${last == null ? "" : `<circle cx="${right}" cy="${y(last)}" r="4" fill="currentColor" stroke="var(--card)" stroke-width="1.5"/>`}</g>`;
+    return `<g style="color:var(--line${index})"><path data-series="${id}" d="${d}" stroke="currentColor" stroke-width="2.35" fill="none" stroke-linecap="round" stroke-linejoin="round"/>${last == null ? "" : `<circle cx="${x(data.limit - 1)}" cy="${y(last)}" r="4" fill="currentColor" stroke="var(--card)" stroke-width="1.5"/>`}</g>`;
   });
   container.innerHTML = `<svg width="100%" viewBox="0 0 ${width} ${height + 22}" tabindex="0" role="slider" aria-label="Inspect candle, use arrow keys" aria-valuemin="1" aria-valuemax="${data.limit}" aria-valuenow="${data.limit}">${rows.join("")}${dates.join("")}${lines.join("")}<g class="cursor"></g></svg><aside role="tooltip" hidden></aside>`;
   const svg = container.querySelector("svg")!;
