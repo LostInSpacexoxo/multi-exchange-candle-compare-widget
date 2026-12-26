@@ -49,12 +49,7 @@ export function createWidgetServer(load: typeof snapshot = snapshot) {
       }
       const file = files.get(pathname);
       if (!file) return error(404, "Not found");
-      const asset = await readFile(
-        new URL(
-          file === "widget.js" ? "../dist/widget.js" : "../public/" + file,
-          import.meta.url,
-        ),
-      );
+      const asset = await readFile(new URL("../dist/" + file, import.meta.url));
       res.setHeader(
         "Content-Type",
         file.endsWith(".html")

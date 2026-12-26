@@ -16,15 +16,14 @@
     "./widget.js": "./dist/widget.js"
   },
   "files": [
-    "dist",
-    "public"
+    "dist"
   ],
   "bin": {
     "multi-exchange-candle-compare-widget": "./dist/cli.js"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "build": "tsc -p tsconfig.build.json && esbuild browser/widget.ts --bundle --platform=browser --target=es2020 --outfile=dist/widget.js",
+    "build": "tsc -p tsconfig.build.json && esbuild browser/widget.ts --bundle --platform=browser --loader:.css=text --target=es2020 --outfile=dist/widget.js && node scripts/demo.mjs",
     "lint": "eslint src browser test scripts",
     "test": "npm run build && node --import tsx --test test/*.test.ts",
     "test:live": "node --import tsx test/live.ts",

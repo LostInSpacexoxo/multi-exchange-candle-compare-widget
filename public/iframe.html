@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Candle Compare</title>
+    <style>
+      body {
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <multi-exchange-candle-compare></multi-exchange-candle-compare>
+    <script>
+      const query = new URLSearchParams(location.search);
+      const widget = document.querySelector("multi-exchange-candle-compare");
+      for (const key of [
+        "symbol",
+        "exchanges",
+        "interval",
+        "limit",
+        "theme",
+        "mode",
+      ]) {
+        if (query.has(key)) widget.dataset[key] = query.get(key);
+      }
+      if (query.get("source") === "example")
+        widget.dataset.snapshotUrl = "./example.json";
+    </script>
+    <script src="./widget.js"></script>
+  </body>
+</html>
